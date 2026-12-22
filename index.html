@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; worker-src 'self'">
+<title>متابعة العمل</title>
+<meta name="description" content="متابعة العمل: حساب النقاش — الصنايعية والعملاء، بكود سري وتشفير كامل، وبيشتغل من غير نت.">
+<meta name="theme-color" content="#0f1a2b">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="متابعة العمل">
+<meta name="format-detection" content="telephone=no">
+<style>
+:root{--bg:#f4f0e6;--card:#fff;--ink:#0f1a1d;--muted:#4b585d;--line:#d9d0bb;--f:'IBM Plex Sans Arabic','Noto Naskh Arabic',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--card)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1110;--card:#16231f;--ink:#f7f3ea;--muted:#b7c3be;--line:#2b403b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1110;--card:#16231f;--ink:#f7f3ea;--muted:#b7c3be;--line:#2b403b;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--f)}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:38px;height:38px;object-fit:contain}
+.brand b{display:block;font-size:18px;font-weight:700;line-height:1.3}
+.brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.hbs{display:flex;gap:8px}.hb{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;position:relative;overflow:hidden;transform:translateZ(0)}
+.host{position:absolute;inset:0;overflow:auto;display:none;overscroll-behavior:contain}
+.host.on{display:block}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-top:1px solid var(--line)}
+.tabs button{position:relative;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;padding:9px 0 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button.on{color:var(--ink)}
+.tabs button.on svg{color:#b8862b}
+.tabs button.on:before{content:"";position:absolute;top:0;left:32%;right:32%;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#ecc766,#c8952a)}.tabs button{font-size:13px;padding:10px 0 9px}
+button:focus-visible{outline:2px solid #d1a13c;outline-offset:-2px}
+:root{--edge:#dfd2b4}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--edge:#050908}}:root[data-theme="dark"]{--edge:#050908}
+header{border-bottom:0;position:relative;z-index:2;box-shadow:0 3px 0 var(--edge)}
+
+.hb{background:linear-gradient(180deg,#fff,var(--card));box-shadow:0 4px 0 var(--edge)}
+.hb:active{transform:translateY(4px);box-shadow:none}
+.tabs{border-top:0;position:relative;z-index:2;gap:8px;padding:8px 12px 6px;border-top:1px solid var(--line)}
+.tabs button{border-radius:16px;padding:8px 0}
+.tabs button.on{background:linear-gradient(180deg,#fff,var(--card));box-shadow:0 4px 0 var(--edge)}
+.tabs button.on:before{display:none}
+html.po,html.po body{height:auto!important;overflow:visible!important;display:block!important}
+html.po header,html.po .tabs{display:none!important}
+html.po main{position:static!important;overflow:visible!important;transform:none!important}
+html.po .host{position:static!important;overflow:visible!important}
+html.po .host:not(.on){display:none!important}
+@media print{@page{size:A4 landscape;margin:12mm}html,body{height:auto!important;overflow:visible!important;background:#fff!important;display:block!important}header,.tabs{display:none!important}main{position:static!important;overflow:visible!important;transform:none!important}.host{position:static!important;overflow:visible!important}.host:not(.on){display:none!important}}
+#qb{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 8px;background:var(--card)}
+#qb button{font:inherit;font-size:13px;font-weight:700;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#qb .dg{color:#e11d48}
+body:has(.tabs button[data-t="clients"].on) #qb,html.po #qb{display:none!important}
+@media print{#qb{display:none!important}}
+</style>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body class="locked">
+<header>
+  <div class="brand"><img id="lg" alt=""><div><b>متابعة العمل</b><small>حساب النقاش</small></div></div>
+  <div class="hbs"><button class="hb" id="lk" aria-label="قفل التطبيق"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg></button><button class="hb" id="sn" aria-label="الصوت"><svg class="i" viewBox="0 0 24 24" id="spk"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button class="hb" id="tt" aria-label="تبديل الوضع الليلي"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></div>
+</header>
+<div id="qb"><button type="button" data-q="img">🖼 حفظ بوستر</button><button type="button" data-q="save">📤 تصدير</button><button type="button" data-q="load">📥 استيراد</button><button type="button" data-q="reset" class="dg">🗑 تصفير</button></div>
+<main><div class="host on" id="vw"></div><div class="host" id="vc"></div></main>
+<nav class="tabs">
+  <button data-t="workers" class="on"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 010 6M18 14c2 .6 3.500 2.600 3.500 5"/></svg><span>الصنايعية</span></button>
+  <button data-t="clients"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg><span>العملاء</span></button>
+</nav>
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lkTitle">
+  <div class="lk-in">
+    <img class="lk-logo" src="icons/logo.png" alt="" width="118">
+    <h1 class="lk-title" id="lkTitle">متابعة العمل</h1>
+    <p class="lk-sub">حساب النقاش — مقفول بكود سري</p>
+    <div class="lk-card" id="lockCard">
+      <label class="lk-label" for="code">ادخل الكود السري</label>
+      <form id="lkForm" autocomplete="off" novalidate>
+        <div class="lk-row">
+          <input class="lk-input" id="code" name="code" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" dir="ltr" enterkeyhint="go" placeholder="••••••••" aria-describedby="lockMsg">
+          <button class="lk-eye" id="eye" type="button" aria-label="إخفاء الكود"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+        </div>
+        <p class="lk-hint">٨ خانات: حروف إنجليزي كابيتال وأرقام</p>
+        <button class="lk-btn" id="enter" type="submit">دخول</button>
+      </form>
+      <p class="lk-msg" id="lockMsg" role="status" aria-live="polite"></p>
+    </div>
+    <p class="lk-note">كود واحد بيفتح التطبيق على أي جهاز. بيانات كل جهاز لوحده ومحدش بيشوفها.<br>بعد أول دخول، التطبيق هيفضل مفتوح على الجهاز ده.</p>
+  </div>
+</div>
+<div id="ibanner" role="region" aria-label="تثبيت التطبيق">
+  <div class="ib-txt"><b>ثبّت التطبيق على شاشتك</b>يفتح زي أي تطبيق، وبيشتغل من غير نت.</div>
+  <button id="ibGo" type="button">تثبيت</button>
+  <button id="ibNo" type="button">بعدين</button>
+</div>
+<div id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" hidden>
+  <div class="cf-card">
+    <h3 id="cfmT">تقفل التطبيق؟</h3>
+    <p>هترجع لشاشة الكود. بياناتك بتفضل محفوظة ومشفّرة.</p>
+    <div class="cf-b"><button id="cfmYes" type="button">أيوه، اقفل</button><button id="cfmNo" type="button">رجوع</button></div>
+  </div>
+</div>
+<div id="ios" role="dialog" aria-modal="true" aria-labelledby="iosT" hidden>
+  <div class="cf-card">
+    <h3 id="iosT">تثبيت على الآيفون</h3>
+    <ol>
+      <li>افتح التطبيق في <b>سفاري</b>.</li>
+      <li>دوس على زر المشاركة <svg class="ios-ico" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/></svg> اللي تحت.</li>
+      <li>اختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+      <li>دوس <b>إضافة</b> من فوق.</li>
+    </ol>
+    <div class="cf-b"><button id="iosOk" type="button">فهمت</button></div>
+  </div>
+</div>
+<script src="lock-config.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>
